@@ -1,6 +1,6 @@
 # Youssef Elsokkary — engineering portfolio
 
-A statically generated Next.js portfolio featuring six repository-backed case studies: ATLAS, SIGHT, TradePersona, LedgerMatch, AI Operator, and Zentro. Claims and caveats are centralized in app/lib/projects.ts; optional project media is detected from public/projects/ at build time.
+A statically generated Next.js portfolio featuring nine repository-backed case studies including ATLAS, ADRIFT, GamePlan, SIGHT, MERIDIAN, TradePersona, LedgerMatch, AI Operator, and Zentro. Claims and caveats are centralized in app/lib/projects.ts; optional project media is detected from public/projects/ at build time.
 
 ## Run
 

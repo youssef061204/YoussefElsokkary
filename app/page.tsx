@@ -72,11 +72,11 @@ export default function Home() {
             <div className="project-list">
               {projects.map((project, index) => {
                 const preview = previewFor(project.slug, project.media.video, project.media.layout);
-                const mini = project.slug === "atlas" || project.slug === "gameplan" ? project.metrics.slice(1, 4) : [];
+                const mini = ["atlas", "adrift", "gameplan"].includes(project.slug) ? project.metrics.slice(1, 4) : [];
                 return (
                   <article className={"project-row project-row--" + project.accent} key={project.slug} data-reveal>
                     <div className="project-row__copy">
-                      <div className="project-row__meta"><span>{String(index + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}</span><span>{project.category}</span>{project.slug === "gameplan" && <span className="new-tag">New</span>}</div>
+                      <div className="project-row__meta"><span>{String(index + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}</span><span>{project.category}</span>{project.slug === "adrift" && <span className="new-tag">New</span>}</div>
                       <h3><Link href={"/projects/" + project.slug}>{project.name}<span aria-hidden="true">↗</span></Link></h3>
                       <p className="project-row__intro">{project.intro}</p>
                       {project.metrics.length > 0 ? <div className="project-row__stat"><strong>{project.metrics[0].value}</strong><span>{project.metrics[0].label}<small>{project.metrics[0].detail}</small></span></div> : <div className="project-row__stat project-row__stat--text"><strong>Prototype</strong><span>Task routing, result checks, and settlement records</span></div>}

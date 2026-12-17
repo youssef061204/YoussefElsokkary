@@ -233,6 +233,46 @@ export const projects: Project[] = [
     }
   },
   {
+    slug: "adrift",
+    name: "ADRIFT",
+    category: "Ocean drift / Bayesian search",
+    intro: "A buoy stops reporting for 24 hours. Explore 4,096 possible paths, plan a search, and see how one noisy observation changes where you go next.",
+    problem: "A single predicted position hides how far a buoy might drift. With twelve hours to search, is it worth giving up a scan to ask which side of a line the buoy is on?",
+    system: "I paired 48 hours of buoy history with archived wind forecasts to predict the next 36 hours. The browser loads a set of predicted paths and runs the search planner in a Web Worker. Each missed scan reduces the weight of paths that passed near the vessel. You can branch on both possible answers to a directional query, then reveal the recorded track to compare routes.",
+    accent: "blue",
+    github: "https://github.com/youssef061204/ADRIFT",
+    live: "https://youssef061204.github.io/ADRIFT/",
+    docs: [
+      { label: "Research report", url: "https://github.com/youssef061204/ADRIFT/blob/main/artifacts/v2/REPORT.md" },
+      { label: "Independent review", url: "https://github.com/youssef061204/ADRIFT/blob/main/docs/REVIEW.md" },
+    ],
+    scope: "The buoy tracks are historical. Detection and the 85%-reliable directional sensor are simulated. The original sample used two selection passes where the protocol specified one. An exploratory rerun using the written rule also favored adaptive over fixed querying. The partial April follow-up was inconclusive.",
+    stack: ["Python", "PyTorch", "NumPy", "Polars", "FastAPI", "SQLite", "TypeScript", "React", "Three.js", "Web Workers", "Docker"],
+    metrics: [
+      { value: "56.8M", label: "validated buoy positions", detail: "Hourly observations from the Global Drifter Program, 2017 through partial April 2026." },
+      { value: "4,096", label: "paths per demo", detail: "Each of 12 historical scenarios includes a 36-hour forecast. The browser updates path probabilities as observations arrive." },
+      { value: "512", label: "paired searches", detail: "One window per buoy from January through March 2026. Eleven policies shared a 96 km travel cap and twelve sensing opportunities." },
+      { value: "+1.68 pp", label: "simulated detection gain", detail: "Adaptive versus fixed querying, from 34.00% to 35.68% (95% paired interval +0.18 to +3.15 percentage points). Entropy and random scheduling scored similarly." },
+    ],
+    decisions: [
+      { title: "Use only weather available at the start", body: "I checked publication times for archived wind forecasts and sampled them at the last known fix. Wind and strain reduced average displacement error from 7.84 to 7.54 km in matched models. An earlier temporal convolutional network still led at 7.21 km." },
+      { title: "Keep each predicted path intact", body: "A missed scan tells you something about where the buoy might be later. Keeping positions linked across time lets the planner carry that evidence forward and compare the next scan with both outcomes of a query." },
+      { title: "Recheck the sampling rule", body: "Only 37 of the original 512 windows survived a literal reading of the protocol. I kept the original results and reran the comparison separately. The exploratory difference was +2.56 percentage points, with a 95% interval of +0.93 to +4.20." },
+    ],
+    flow: ["Buoy history and archived wind", "Trajectory forecasts", "Bayesian search", "Recorded track replay"],
+    media: {
+      hero: "forecast.png",
+      video: "demo.mp4",
+      videoCaption: "A 50-second walkthrough of ADRIFT 2.0, from choosing a buoy to comparing two answers and revealing the recorded track.",
+      gallery: [
+        { file: "observatory.png", caption: "Choose a historical buoy, search policy and travel budget.", alt: "ADRIFT globe with a selected buoy and mission settings", width: 1440, height: 900 },
+        { file: "forecast.png", caption: "Explore the forecast one hour at a time.", alt: "A fan of possible buoy paths above the recorded track in the 3D viewer", width: 1440, height: 900 },
+        { file: "answers.png", caption: "Compare the two possible answers to the same directional query.", alt: "Two synchronized views showing different path weights after opposite sensor answers", width: 1440, height: 900 },
+        { file: "reveal.png", caption: "Reveal the buoy's recorded track alongside the search routes.", alt: "Archived buoy positions overlaid on the simulated search", width: 1440, height: 900 },
+      ],
+    },
+  },
+  {
     slug: "gameplan",
     name: "GamePlan",
     category: "Football tracking · Forecasting · 3D digital twin",
