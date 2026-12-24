@@ -6,7 +6,7 @@ export type Project = {
   problem: string;
   system: string;
   accent: string;
-  github: string;
+  github?: string;
   live?: string;
   docs: { label: string; url: string }[];
   scope: string;
@@ -269,6 +269,40 @@ export const projects: Project[] = [
         { file: "forecast.png", caption: "Explore the forecast one hour at a time.", alt: "A fan of possible buoy paths above the recorded track in the 3D viewer", width: 1440, height: 900 },
         { file: "answers.png", caption: "Compare the two possible answers to the same directional query.", alt: "Two synchronized views showing different path weights after opposite sensor answers", width: 1440, height: 900 },
         { file: "reveal.png", caption: "Reveal the buoy's recorded track alongside the search routes.", alt: "Archived buoy positions overlaid on the simulated search", width: 1440, height: 900 },
+      ],
+    },
+  },
+  {
+    slug: "applirt",
+    name: "Applirt",
+    category: "Job applications / Browser AI / Extension",
+    intro: "Swipe through live jobs. Swipe right and your own AI account writes the cover letter and answers the form, then Applirt sends it or fills in the employer's page for you.",
+    problem: "Applying for jobs means typing the same details into a different form every time. Tools that automate it often guess at answers, and a wrong answer about work authorization or experience goes out under the applicant's name.",
+    system: "The feed is rebuilt every 30 minutes from the public career boards of 101 companies, then ranked in the browser against the applicant's roles, skills and work countries. Facts from the profile answer what they can, the applicant's own AI account drafts the rest from their resume, and anything still unknown stops the application and asks. Employers with a public application endpoint receive it directly. For Greenhouse, Lever and Ashby, a browser extension fills in the form and leaves the submit button to the applicant.",
+    accent: "violet",
+    live: "https://applirt.vercel.app",
+    docs: [],
+    scope: "No real application has been sent in testing. Sending was tested against a stand-in employer server, with a stand-in AI. The extension was tested on three live forms with submission blocked. Most listed jobs use autofill, not one swipe. Recruitee has announced that its public endpoint will require an employer token from February 10, 2027; those jobs then fall back to autofill or the employer's own page.",
+    stack: ["TypeScript", "Next.js", "React", "Claude API", "OpenRouter", "Chrome extension", "PDF.js", "IndexedDB", "Playwright"],
+    metrics: [
+      { value: "3,717", label: "live jobs", detail: "In the deployed feed on December 24, 2026, from the public boards of 101 companies. The count changes as jobs open and close." },
+      { value: "1,030", label: "one swipe jobs", detail: "Jobs in the same feed whose employer accepts applications through a public endpoint. The rest use autofill." },
+      { value: "26", label: "live form fields filled", detail: "Across one Greenhouse, one Ashby and one Lever form with submission blocked. Another 13 were outlined for the applicant to complete." },
+    ],
+    decisions: [
+      { title: "Ask instead of guessing", body: "Work authorization, visa and salary answers are matched to what the applicant entered, and the AI is instructed never to infer them. When it reports that a required answer isn't in the resume or profile, the application stops and asks. Questions about gender, ethnicity or disability always go to the applicant." },
+      { title: "Never send twice", body: "A swipe can be undone for five seconds. Each application is claimed before any network call, which fixed a double click that sent two copies during testing. If the employer's server gives no clear answer, the application is flagged and never retried automatically." },
+      { title: "Keep the data in the browser", body: "There is no account or database. The resume, answers and AI key are stored on the applicant's device. The server passes an application to the employer without storing it, and never receives the AI key." },
+    ],
+    flow: ["Public career boards", "Ranked deck", "Facts, then AI draft", "Send or autofill"],
+    media: {
+      hero: "swipe.png",
+      video: "demo.mp4",
+      gallery: [
+        { file: "swipe.png", caption: "Swipe right to apply. The label shows whether a job is sent directly or filled in on the employer's page.", alt: "A job card being swiped right in Applirt with an Apply stamp", width: 1440, height: 900 },
+        { file: "questions.png", caption: "The questions most forms ask, answered once. Shown with a made-up applicant.", alt: "Applirt setup screen asking about work countries, visa sponsorship, relocation and salary", width: 1440, height: 900 },
+        { file: "sheet.png", caption: "Anything the profile can't answer is left for the applicant, with required questions in red.", alt: "A prepared application in Applirt with unanswered questions highlighted", width: 1440, height: 900 },
+        { file: "home.png", caption: "The landing page. The companies on these sample cards are placeholders.", alt: "Applirt landing page with the headline Swipe right. You've applied.", width: 1440, height: 900 },
       ],
     },
   },

@@ -76,12 +76,12 @@ export default function Home() {
                 return (
                   <article className={"project-row project-row--" + project.accent} key={project.slug} data-reveal>
                     <div className="project-row__copy">
-                      <div className="project-row__meta"><span>{String(index + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}</span><span>{project.category}</span>{project.slug === "adrift" && <span className="new-tag">New</span>}</div>
+                      <div className="project-row__meta"><span>{String(index + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}</span><span>{project.category}</span>{["adrift", "applirt"].includes(project.slug) && <span className="new-tag">New</span>}</div>
                       <h3><Link href={"/projects/" + project.slug}>{project.name}<span aria-hidden="true">↗</span></Link></h3>
                       <p className="project-row__intro">{project.intro}</p>
                       {project.metrics.length > 0 ? <div className="project-row__stat"><strong>{project.metrics[0].value}</strong><span>{project.metrics[0].label}<small>{project.metrics[0].detail}</small></span></div> : <div className="project-row__stat project-row__stat--text"><strong>Prototype</strong><span>Task routing, result checks, and settlement records</span></div>}
                       {mini.length > 0 && <div className="project-mini-metrics">{mini.map((metric) => <div key={metric.label}><strong>{metric.value}</strong><span>{metric.label}</span></div>)}</div>}
-                      <div className="project-row__actions">{project.live && <a className="button button--dark" href={project.live} target="_blank" rel="noreferrer">Live demo <span aria-hidden="true">↗</span></a>}<Link className={"button " + (project.live ? "button--outline" : "button--dark")} href={"/projects/" + project.slug}>Read case study <span aria-hidden="true">↗</span></Link><a className="button button--outline" href={project.github} target="_blank" rel="noreferrer">Source code <span aria-hidden="true">↗</span></a></div>
+                      <div className="project-row__actions">{project.live && <a className="button button--dark" href={project.live} target="_blank" rel="noreferrer">Live demo <span aria-hidden="true">↗</span></a>}<Link className={"button " + (project.live ? "button--outline" : "button--dark")} href={"/projects/" + project.slug}>Read case study <span aria-hidden="true">↗</span></Link>{project.github && <a className="button button--outline" href={project.github} target="_blank" rel="noreferrer">Source code <span aria-hidden="true">↗</span></a>}</div>
                     </div>
                     <Link className="project-row__visual" href={"/projects/" + project.slug} aria-label={"View " + project.name + " case study"}>
                       <ProjectVisual project={project} priority={index === 0} />

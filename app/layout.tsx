@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     title: "Youssef Elsokkary — Software Engineering & Applied ML",
-    description: "Software engineering and machine learning case studies: ATLAS, ADRIFT, GamePlan, SIGHT, MERIDIAN, TradePersona, LedgerMatch, AI Operator, and Zentro.",
+    description: "Software engineering and machine learning case studies: ATLAS, ADRIFT, Applirt, GamePlan, SIGHT, MERIDIAN, TradePersona, LedgerMatch, AI Operator, and Zentro.",
   },
   twitter: { card: "summary_large_image" },
   robots: { index: true, follow: true },

@@ -19,7 +19,7 @@ function Architecture({ project }: { project: Project }) {
           </li>
         ))}
       </ol>
-      <p className="architecture__foot">Based on repository implementation <span aria-hidden="true">↗</span></p>
+      <p className="architecture__foot">Based on {project.github ? "repository" : "the deployed"} implementation <span aria-hidden="true">↗</span></p>
     </div>
   );
 }
@@ -95,7 +95,7 @@ export function ProjectGallery({ project }: { project: Project }) {
             <figcaption>{item.caption}</figcaption>
           </figure>
         ))}
-        <figure className="gallery-item gallery-item--flow"><Architecture project={project} /><figcaption>The core data and decision path, condensed from the repository architecture.</figcaption></figure>
+        <figure className="gallery-item gallery-item--flow"><Architecture project={project} /><figcaption>The core data and decision path, condensed from the {project.github ? "repository " : ""}architecture.</figcaption></figure>
       </div>
     </section>
   );
