@@ -354,3 +354,15 @@ em { font-family: Georgia, "Times New Roman", serif; font-weight: 400; }
 .hero__aside::before { content: ""; position: absolute; inset: -40px -40px -30px -50px; z-index: -1; background: radial-gradient(closest-side, rgba(17,25,29,.92), rgba(17,25,29,.6) 60%, transparent); pointer-events: none; }
 .hint-touch { display: none; }
 @media (hover: none) { .hint-pointer { display: none; } .hint-touch { display: inline; } }
+
+#project-demo{scroll-margin-top:95px}
+.project-evidence{margin:0 0 24px;padding:0;display:flex;flex-wrap:wrap;gap:12px;list-style:none}
+.project-evidence a{display:inline-block;padding:9px 13px;border:1px solid currentColor;font-size:.85rem;text-underline-offset:3px}
+.project-evidence a:hover{text-decoration:underline}
+
+.case[data-project="gameplan"] .case-hero__visual{height:auto;aspect-ratio:1376/550}
+.case[data-project="gameplan"] .case-hero__visual .project-screenshot__image{background:#0b0d0c}
+.case[data-project="gameplan"] .gallery-item img{background:#0b0d0c;object-position:center}
+
+.case[data-project="gameplan"] .case-hero__visual .project-screenshot__label{display:none}
+@media(max-width:650px){.case[data-project="gameplan"] .case-hero__heading{padding:30px 0 24px}}

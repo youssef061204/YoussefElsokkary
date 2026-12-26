@@ -77,7 +77,7 @@ export function ProjectGallery({ project }: { project: Project }) {
     <section className="case-section" aria-labelledby="proof-heading">
       <div className="section-heading"><span className="eyebrow">04 / Visual evidence</span><h2 id="proof-heading">See the system.</h2></div>
       {video && (
-        <figure className="gallery-item gallery-item--video">
+        <figure id="project-demo" className="gallery-item gallery-item--video">
           <video controls preload="none" playsInline poster={project.media.hero && fileExists(project.slug, project.media.hero) ? `/projects/${project.slug}/${project.media.hero}` : undefined} aria-label={`${project.name} product demonstration${project.slug === "sight" ? " (silent emulator walkthrough)" : ""}`}>
             <source src={`/projects/${project.slug}/${project.media.video}`} type="video/mp4" />
             Your browser does not support video. <a href={`/projects/${project.slug}/${project.media.video}`}>Download the demonstration.</a>
@@ -85,6 +85,7 @@ export function ProjectGallery({ project }: { project: Project }) {
           <figcaption>{project.media.videoCaption ?? (project.slug === "atlas" ? "Historical traffic video with real precomputed CV/native SUMO replay, a reference-assisted development diagnosis, verified benchmarks, and a separately scoped signal simulation." : project.slug === "zentro" ? "Local prototype walkthrough with demo task data." : project.slug === "ai-operator" ? "Local coding-agent workflow." : "Workflow using the project's included synthetic sample data.")}</figcaption>
         </figure>
       )}
+      {project.media.evidence?.some(({ file }) => fileExists(project.slug, file)) && <ul className="project-evidence" aria-label="Reproducible evidence">{project.media.evidence.filter(({ file }) => fileExists(project.slug, file)).map(({ file, label }) => <li key={file}><a href={`/projects/${project.slug}/${file}`} download>{label} <span aria-hidden="true">&#8595;</span></a></li>)}</ul>}
       <div className={`gallery-grid${project.media.layout === "phone" ? " gallery-grid--phone" : ""}`}>
         {project.slug === "ai-operator" && <figure className="gallery-item gallery-item--benchmark"><OperatorBenchmark /><figcaption>Category results from the frozen live model artifact. All ten categories include five independently graded coding tasks.</figcaption></figure>}
         {allImages.map((item) => (

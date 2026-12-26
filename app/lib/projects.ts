@@ -8,6 +8,7 @@ export type Project = {
   accent: string;
   github?: string;
   live?: string;
+  liveLabel?: string;
   docs: { label: string; url: string }[];
   scope: string;
   stack: string[];
@@ -18,6 +19,8 @@ export type Project = {
     layout?: "phone";
     hero?: string;
     video: string;
+    preview?: string;
+    evidence?: { file: string; label: string }[];
     videoCaption?: string;
     gallery: { file: string; caption: string; alt: string; width?: number; height?: number }[];
   };
@@ -307,52 +310,152 @@ export const projects: Project[] = [
     },
   },
   {
-    slug: "gameplan",
-    name: "GamePlan",
-    category: "Football tracking · Forecasting · 3D digital twin",
-    intro: "Follow a football match as it happens: a 3D reconstruction rebuilt frame by frame from live tracking or video, with trained movement forecasts, pass simulation and a tactical analyst that cites its evidence.",
-    problem: "Broadcast football shows you the ball and very little else. Analysts want to know who controls which space, which passes were really on, and where players will be next. Most demos fake that with scripted animation or numbers that were never measured.",
-    system: "Every source goes through one causal engine, one frame at a time: provider tracking replayed on a wall clock, in-browser computer vision on a shared tab, a camera or an HLS stream, or a WebSocket feed from a GPU server running YOLOv8 and ByteTrack. From positions alone the engine derives velocity, possession, passes, shots, pressing, formations and team shape, and keeps the whole match for DVR-style rewind while the live edge keeps moving. On top sit Spearman pitch control, a multi-modal forecaster trained in PyTorch and re-implemented in TypeScript, a pass model trained on real passes, a stochastic pass simulator with physical limits and offside, and a question-answering analyst whose every claim links back to a timestamp. The earlier half of GamePlan mines 1,551 StatsBomb matches for tactical styles and matchups.",
-    accent: "lime",
-    github: "https://github.com/youssef061204/gameplan",
-    live: "https://gameplan-smoky-one.vercel.app/livemode",
-    docs: [
-      { label: "Research scorecard (live)", url: "https://gameplan-smoky-one.vercel.app/livemode" },
-      { label: "Methods, results and limitations", url: "https://github.com/youssef061204/gameplan#live-mode-touchline-engine" },
-      { label: "Live engine evaluation script", url: "https://github.com/youssef061204/gameplan/blob/main/scripts/eval-live.ts" },
-      { label: "GPU live server", url: "https://github.com/youssef061204/gameplan/blob/main/pipeline/touchline/live_server.py" },
+    "slug": "gameplan",
+    "name": "GamePlan",
+    "category": "Football tracking / 3D replay / Pass simulation",
+    "intro": "Freeze a real football attack, pick a pass, then watch what happened. Move a defender and rerun the play to see which lanes open up.",
+    "problem": "A broadcast shows the pass the player made. Analysts also want to see the receivers they could have picked, the pressure on each lane and how a change in defensive shape would affect the decision.",
+    "system": "The Decision Studio reconstructs six moments from Metrica Sports tracking in an interactive 2D pitch and a Three.js stadium. The browser scores eligible receivers on a frozen tracking frame, then runs seeded pass simulations in a worker. The Match Centre keeps its own live pitch and timeline visible while you open tactical analysis, player statistics or the analyst. A searchable team directory links to scouting dossiers drawn from 1,551 StatsBomb matches.",
+    "accent": "lime",
+    "github": "https://github.com/youssef061204/gameplan",
+    "live": "https://gameplan-smoky-one.vercel.app/livemode",
+    "liveLabel": "Public Match Centre",
+    "docs": [
+      {
+        "label": "Tracking methods and limitations",
+        "url": "https://github.com/youssef061204/gameplan#live-mode-touchline-engine"
+      },
+      {
+        "label": "Live engine evaluation script",
+        "url": "https://github.com/youssef061204/gameplan/blob/main/scripts/eval-live.ts"
+      }
     ],
-    scope: "All results are on Metrica Sports sample game 2, a match no model was trained or tuned on. The public demo replays that provider's tracking as simulated live and labels it so; in-browser and GPU vision work on real video, but their accuracy has not been benchmarked against labelled football footage, and on handheld fan video the GPU tracker holds under one confirmed player per frame. Only three public matches with full tracking were available.",
-    stack: ["TypeScript", "Next.js", "Three.js", "PyTorch (CUDA)", "scikit-learn", "Ultralytics YOLOv8", "ByteTrack", "OpenCV", "TensorFlow.js", "WebSockets", "hls.js", "Vitest", "Playwright"],
-    metrics: [
-      { value: "2.44 m", label: "3-second forecast error", detail: "Deployed MLP-K on the held-out match, down from 3.14 m for constant velocity. GRU-K reached 2.25 m; the transformer did worse (2.84 m) and is reported as a negative result" },
-      { value: "0.834", label: "pass completion AUC", detail: "Logistic model on 1,137 held-out real passes, versus 0.610 using distance alone. The pass simulator reaches 0.758 but over-predicts completion" },
-      { value: "0.81", label: "pass detection F1", detail: "Passes detected from tracking alone against 964 provider annotations. Shots (0.58) and possession changes (0.46) are weaker" },
-      { value: "95%", label: "possession accuracy", detail: "Team in possession at 1,221 annotated on-ball events, computed causally from positions" },
-      { value: "3.3 ms", label: "forecast per frame", detail: "23 agents × 6 futures × 5 s in JavaScript; pitch control takes 2.1 ms and the engine 0.009 ms per frame" },
-      { value: "92%", label: "of positions inside 90% circles", detail: "Confidence radii calibrated on validation data, checked on the test match at 3 s" },
+    "scope": "The Decision Studio walkthrough was recorded from the local build. The public Match Centre replays provider tracking in simulated-live mode. Completion estimates and simulation outcomes describe model behavior. The forecast and pass-model figures come from a single held-out Metrica match.",
+    "stack": [
+      "TypeScript",
+      "Next.js",
+      "Three.js",
+      "Web Workers",
+      "PyTorch",
+      "scikit-learn",
+      "TensorFlow.js",
+      "Vitest",
+      "Playwright"
     ],
-    decisions: [
-      { title: "The engine cannot see the future", body: "Frames are ingested strictly in arrival order and every metric at frame i uses frames 0 to i only. A unit test checks that the state at a given frame is byte-identical whether or not later frames exist, so a simulated-live replay is a fair stand-in for a real one." },
-      { title: "Evaluate the code you ship", body: "The held-out match is streamed through the exact TypeScript engine the browser runs, not a Python reimplementation. The forecaster is trained in PyTorch and re-implemented by hand, with a parity test on both the features and the network outputs." },
-      { title: "Split by match, report what failed", body: "Training, validation and test are separate matches, fixed before any model was trained. The multi-agent transformer lost to a GRU, the simulator over-predicts completion, and 41% of frames have no ball position. All of that is on the scorecard." },
-      { title: "Never invent an identity", body: "Vision tracks are anonymous IDs, kit colours only split the teams, a third colour cluster stays unknown rather than labelled a referee, and positions predicted through occlusions are drawn faded and flagged as unmeasured." },
-      { title: "Tiny players need different tracking", body: "On handheld fan footage, players are about 15 px tall, so frame-to-frame boxes barely overlap and ByteTrack never confirmed a track. Tiled detection plus association on enlarged boxes tripled the confirmed tracks. That is still weak, and it is reported as weak." },
+    "metrics": [
+      {
+        "value": "6",
+        "label": "playable match decisions",
+        "detail": "Each situation uses a real freeze frame, three eligible receivers and a provider-annotated outcome."
+      },
+      {
+        "value": "1,000",
+        "label": "trials per simulation",
+        "detail": "A seeded browser worker models passing outcomes, including interceptions, loose balls and offside."
+      },
+      {
+        "value": "2.44 m",
+        "label": "3-second forecast error",
+        "detail": "Held-out Metrica Game 2. The deployed MLP-K improved on constant velocity at 3.14 m."
+      },
+      {
+        "value": "0.834",
+        "label": "pass completion AUC",
+        "detail": "Measured on 1,137 held-out real passes. A model using distance alone reached 0.610."
+      },
+      {
+        "value": "0.81",
+        "label": "pass detection F1",
+        "detail": "Tracking-only event detection evaluated against 964 provider annotations."
+      },
+      {
+        "value": "95%",
+        "label": "team possession accuracy",
+        "detail": "Measured at 1,221 annotated on-ball events using positions available at the time."
+      }
     ],
-    flow: ["Live source", "Causal game-state engine", "Pitch control + events", "Trained forecasts + pass model", "3D twin, simulator, analyst"],
-    media: {
-      hero: "live-twin-hero.jpg",
-      video: "demo.mp4",
-      videoCaption: "Recorded on the deployed site: simulated-live tracking of the held-out match, camera modes, rewind and back to live, the Tactical Lab, a frozen decision in the Futures Arena, the analyst and the scorecard.",
-      gallery: [
-        { file: "live-twin.jpg", caption: "Match Centre with pitch control on: who would reach a ball played to each spot first, from the Spearman (2018) physics model, recomputed every frame.", alt: "GamePlan 3D stadium twin with a pitch control overlay and live match statistics", width: 1440, height: 900 },
-        { file: "tactical-lab.jpg", caption: "Tactical Lab: passing lanes scored by the trained pass model, defensive lines, the largest gaps inside the defending block, team shape and formations over 30-second windows.", alt: "GamePlan tactical board with pitch control, passing lanes and defensive gaps", width: 1440, height: 900 },
-        { file: "futures-arena.jpg", caption: "Futures Arena: a frozen decision with eight ranked options, and one pass played 400 times. Green dots completed, red were intercepted; rings show how the defence reacts.", alt: "GamePlan counterfactual simulation of a pass with outcome distribution", width: 1440, height: 900 },
-        { file: "analyst.jpg", caption: "The analyst answers by calling named tools over the tracking data. Every line of evidence jumps to its moment in the match.", alt: "GamePlan AI analyst answer with clickable timestamped evidence", width: 1440, height: 900 },
-        { file: "scorecard.jpg", caption: "The scorecard is generated from results files, never typed by hand, and includes the models that lost.", alt: "GamePlan research scorecard with forecasting and pass model results", width: 1440, height: 900 },
-        { file: "players.jpg", caption: "Player intelligence: distance, high-speed running, sprints, speed zones and heatmaps from tracking, plus passes and pressing from GamePlan's own event detection.", alt: "GamePlan player statistics table and heatmap", width: 1440, height: 900 },
+    "decisions": [
+      {
+        "title": "The cross to #10",
+        "body": "At 08:06.9, the pass model estimated a 15% completion chance for #10. The recorded cross reached #10 and led to a goal. Moving the defensive line two metres up flags the receiver offside in the edited scenario."
+      },
+      {
+        "title": "Freeze the inputs before the pass",
+        "body": "The pass model and simulator use the tracked positions and velocities available at the decision. The recorded outcome is revealed after the selection."
+      },
+      {
+        "title": "The same pitch stays on screen",
+        "body": "The live feed, stadium canvas and timeline stay mounted when the analysis panel changes. Spectators can widen the panel or return to the match statistics."
+      },
+      {
+        "title": "Benchmark the choices across the match",
+        "body": "686 of 964 annotated passes had a matching tracked ball carrier and a legal tracked receiver. The shortest-pass rule matched the actual receiver most often. Expected-threat ranking agreed 20.0% of the time, versus 30.8% for the shortest pass."
+      },
+      {
+        "title": "Keep the opening board light",
+        "body": "A generated tactical board displays the freeze frame immediately. The mobile browser loads the full replay and 3D tools when the visitor needs them."
+      }
+    ],
+    "flow": [
+      "Provider tracking",
+      "Decision frame",
+      "Eligible receivers",
+      "Seeded pass trials",
+      "Replay and compare"
+    ],
+    "media": {
+      "hero": "decision-hero.webp",
+      "video": "decision-studio.mp4",
+      "preview": "decision-preview.mp4",
+      "videoCaption": "Recorded from the local build. The walkthrough covers a receiver selection, the observed pass, the defensive-line experiment and the live Tactical Lab.",
+      "evidence": [
+        {
+          "file": "decision-evaluation.md",
+          "label": "Receiver-choice evaluation"
+        },
+        {
+          "file": "decision-verification.md",
+          "label": "Verification and performance notes"
+        }
       ],
-    },
+      "gallery": [
+        {
+          "file": "decision-board.webp",
+          "caption": "The opening decision uses the positions recorded before the pass.",
+          "alt": "A tactical board with three selectable receivers",
+          "width": 1376,
+          "height": 550
+        },
+        {
+          "file": "decision-comparison.webp",
+          "caption": "Compare the selected lane with the recorded receiver after the replay.",
+          "alt": "Recorded outcome beside the selected pass estimate",
+          "width": 1376,
+          "height": 710
+        },
+        {
+          "file": "decision-offside.webp",
+          "caption": "Step the defence up two metres and the simulator flags the selected receiver offside.",
+          "alt": "Defensive line and passing options shown on the tactical pitch",
+          "width": 1376,
+          "height": 924
+        },
+        {
+          "file": "decision-live.webp",
+          "caption": "The Tactical Lab shares the screen with the running stadium and timeline.",
+          "alt": "Live Match Centre with the Tactical Lab beside the stadium",
+          "width": 1376,
+          "height": 1179
+        },
+        {
+          "file": "decision-phone.webp",
+          "caption": "The phone layout opens on the frozen decision with full-width receiver buttons.",
+          "alt": "GamePlan receiver choices on a phone viewport",
+          "width": 366,
+          "height": 1002
+        }
+      ]
+    }
   },
   {
     slug: "sight",

@@ -7,8 +7,9 @@ import { HoverPreview, RevealObserver, ScrollProgress } from "./components/Inter
 import { projects } from "./lib/projects";
 
 const asset = (slug: string, file?: string) => !!file && /^[a-z0-9][a-z0-9.-]*$/i.test(file) && existsSync(join(process.cwd(), "public", "projects", slug, file));
-const previewFor = (slug: string, video: string, layout?: string) => {
+const previewFor = (slug: string, video: string, layout?: string, preview?: string) => {
   if (layout === "phone") return null;
+  if (preview && asset(slug, preview)) return `/projects/${slug}/${preview}`;
   if (asset(slug, "preview.mp4")) return `/projects/${slug}/preview.mp4`;
   return asset(slug, video) ? `/projects/${slug}/${video}` : null;
 };
@@ -26,7 +27,7 @@ export default function Home() {
           <Link className="wordmark" href="/" aria-label="Youssef Elsokkary, home">YE<span className="wordmark__dot">.</span></Link>
           <nav aria-label="Main navigation"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
           <div className="header-right">
-            {featured?.live && <a className="live-pill" href={featured.live} target="_blank" rel="noreferrer"><i aria-hidden="true" />Watch a match live</a>}
+            {featured && <Link className="live-pill" href={`/projects/${featured.slug}#project-demo`}><i aria-hidden="true" />Watch GamePlan</Link>}
             <a className="header-resume" href="/YoussefsResume.pdf" target="_blank" rel="noreferrer">Resume <span aria-hidden="true">↗</span></a>
           </div>
         </div>
@@ -71,7 +72,7 @@ export default function Home() {
             </div>
             <div className="project-list">
               {projects.map((project, index) => {
-                const preview = previewFor(project.slug, project.media.video, project.media.layout);
+                const preview = previewFor(project.slug, project.media.video, project.media.layout, project.media.preview);
                 const mini = ["atlas", "adrift", "gameplan"].includes(project.slug) ? project.metrics.slice(1, 4) : [];
                 return (
                   <article className={"project-row project-row--" + project.accent} key={project.slug} data-reveal>
@@ -81,7 +82,7 @@ export default function Home() {
                       <p className="project-row__intro">{project.intro}</p>
                       {project.metrics.length > 0 ? <div className="project-row__stat"><strong>{project.metrics[0].value}</strong><span>{project.metrics[0].label}<small>{project.metrics[0].detail}</small></span></div> : <div className="project-row__stat project-row__stat--text"><strong>Prototype</strong><span>Task routing, result checks, and settlement records</span></div>}
                       {mini.length > 0 && <div className="project-mini-metrics">{mini.map((metric) => <div key={metric.label}><strong>{metric.value}</strong><span>{metric.label}</span></div>)}</div>}
-                      <div className="project-row__actions">{project.live && <a className="button button--dark" href={project.live} target="_blank" rel="noreferrer">Live demo <span aria-hidden="true">↗</span></a>}<Link className={"button " + (project.live ? "button--outline" : "button--dark")} href={"/projects/" + project.slug}>Read case study <span aria-hidden="true">↗</span></Link>{project.github && <a className="button button--outline" href={project.github} target="_blank" rel="noreferrer">Source code <span aria-hidden="true">↗</span></a>}</div>
+                      <div className="project-row__actions">{project.slug === "gameplan" && <Link className="button button--dark" href="/projects/gameplan#project-demo">Watch Decision Studio <span aria-hidden="true">&#8599;</span></Link>}{project.live && project.slug !== "gameplan" && <a className="button button--dark" href={project.live} target="_blank" rel="noreferrer">Live demo <span aria-hidden="true">↗</span></a>}<Link className={"button " + (project.live ? "button--outline" : "button--dark")} href={"/projects/" + project.slug}>Read case study <span aria-hidden="true">↗</span></Link>{project.github && <a className="button button--outline" href={project.github} target="_blank" rel="noreferrer">Source code <span aria-hidden="true">↗</span></a>}</div>
                     </div>
                     <Link className="project-row__visual" href={"/projects/" + project.slug} aria-label={"View " + project.name + " case study"}>
                       <ProjectVisual project={project} priority={index === 0} />
