@@ -656,7 +656,7 @@ export const projects: Project[] = [
     decisions: [
       { title: "Identity before arithmetic", body: "Each line is keyed by workbook hash, sheet and row. Repeat deliveries deduplicate on identity, revision and payload hash; the same revision with different content is quarantined, never summed." },
       { title: "Late data blocks publication", body: "An explicit watermark from earlier micro-batches routes late rows to a durable table. Publication is refused until an idempotent backfill applies them, so the last validated snapshot keeps serving." },
-      { title: "Prove it, then optimize", body: "API latency dropped from 5–10 s to about 0.3 s with a checksum-verified snapshot cache, and a daily mart ran 23.4× faster than a fact scan. Both changes were accepted only after the results proved identical." },
+      { title: "Prove it, then optimize", body: "API latency dropped from 5–10 s to about 0.3 s with a checksum-verified snapshot cache, and a daily mart ran 23.4× faster than a fact scan. Building small summary tables once per snapshot later cut the overview query from 431 ms to 27 ms, and from 520 ms to 15 ms for a date range. Each change was kept only after its results matched the original." },
     ],
     flow: ["Excel source", "Kafka replay", "Spark + Delta", "Validate + publish", "API + UI"],
     media: {

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ProjectVisual } from "./components/ProjectMedia";
 import { TrackerField } from "./components/TrackerField";
 import { HoverPreview, RevealObserver, ScrollProgress } from "./components/Interactions";
+import { inReview, mergedUrl } from "./lib/open-source";
 import { projects } from "./lib/projects";
 
 const asset = (slug: string, file?: string) => !!file && /^[a-z0-9][a-z0-9.-]*$/i.test(file) && existsSync(join(process.cwd(), "public", "projects", slug, file));
@@ -25,7 +26,7 @@ export default function Home() {
       <header className="site-header" id="top">
         <div className="wrap header-inner">
           <Link className="wordmark" href="/" aria-label="Youssef Elsokkary, home">YE<span className="wordmark__dot">.</span></Link>
-          <nav aria-label="Main navigation"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+          <nav aria-label="Main navigation"><a href="#work">Work</a><a href="#open-source">Open source</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
           <div className="header-right">
             {featured && <Link className="live-pill" href={`/projects/${featured.slug}#project-demo`}><i aria-hidden="true" />Watch GamePlan</Link>}
             <a className="header-resume" href="/YoussefsResume.pdf" target="_blank" rel="noreferrer">Resume <span aria-hidden="true">↗</span></a>
@@ -95,8 +96,31 @@ export default function Home() {
           </div>
         </section>
 
+        <section id="open-source" className="oss-section wrap" aria-labelledby="oss-title" data-reveal>
+          <span className="eyebrow">02 / Open source</span>
+          <div className="about-grid">
+            <h2 id="oss-title">Faster code for <em>others.</em></h2>
+            <div>
+              <p>I find slow code in libraries people already use, make it faster and check that the results stay the same. I do this in tandem with an AI agent, under my supervision.</p>
+              <p><a className="text-link" href={mergedUrl} target="_blank" rel="noreferrer">More than 30 pull requests merged <span aria-hidden="true">↗</span></a></p>
+            </div>
+          </div>
+          <h3 className="oss-heading">In review now</h3>
+          <ul className="oss-list">
+            {inReview.map((item) => (
+              <li key={item.project}>
+                <a href={item.url} target="_blank" rel="noreferrer">
+                  <span className="oss-list__name"><strong>{item.project}</strong><small>{item.about}</small></span>
+                  <span className="oss-list__change">{item.change}</span>
+                  <span className="oss-list__time"><span className="sr-only">from </span>{item.before} <span aria-hidden="true">→</span><span className="sr-only"> to </span> <strong>{item.after}</strong></span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+
         <section id="about" className="about-section wrap" aria-labelledby="about-title" data-reveal>
-          <span className="eyebrow">02 / About</span>
+          <span className="eyebrow">03 / About</span>
           <div className="about-grid">
             <h2 id="about-title">How I <em>work.</em></h2>
             <div>
@@ -107,7 +131,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="contact" className="contact-section"><div className="wrap contact-grid" data-reveal><div><span className="eyebrow">03 / Contact</span><h2>Get in <em>touch.</em></h2></div><div><p>I&apos;m looking for software engineering and applied machine learning internships.</p><a className="contact-email" href="mailto:joe.sokkary@gmail.com">joe.sokkary@gmail.com <span aria-hidden="true">↗</span></a><div className="contact-links"><a href="https://github.com/youssef061204" target="_blank" rel="noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/youssef-elsokkary-2135422aa/" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="/YoussefsResume.pdf" target="_blank" rel="noreferrer">Resume ↗</a></div></div></div></section>
+        <section id="contact" className="contact-section"><div className="wrap contact-grid" data-reveal><div><span className="eyebrow">04 / Contact</span><h2>Get in <em>touch.</em></h2></div><div><p>I&apos;m looking for software engineering and applied machine learning internships.</p><a className="contact-email" href="mailto:joe.sokkary@gmail.com">joe.sokkary@gmail.com <span aria-hidden="true">↗</span></a><div className="contact-links"><a href="https://github.com/youssef061204" target="_blank" rel="noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/youssef-elsokkary-2135422aa/" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="/YoussefsResume.pdf" target="_blank" rel="noreferrer">Resume ↗</a></div></div></div></section>
       </main>
       <footer className="site-footer wrap"><span>© {new Date().getFullYear()} Youssef Elsokkary</span><a href="#top">Back to top ↑</a></footer>
     </>
