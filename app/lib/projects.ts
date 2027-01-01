@@ -419,15 +419,23 @@ export const projects: Project[] = [
   {
     "slug": "gameplan",
     "name": "GamePlan",
-    "category": "Football tracking / 3D replay / Pass simulation",
-    "intro": "Freeze a real football attack, pick a pass, then watch what happened. Move a defender and rerun the play to see which lanes open up.",
-    "problem": "A broadcast shows the pass the player made. Analysts also want to see the receivers they could have picked, the pressure on each lane and how a change in defensive shape would affect the decision.",
-    "system": "The Decision Studio reconstructs six moments from Metrica Sports tracking in an interactive 2D pitch and a Three.js stadium. The browser scores eligible receivers on a frozen tracking frame, then runs seeded pass simulations in a worker. The Match Centre keeps its own live pitch and timeline visible while you open tactical analysis, player statistics or the analyst. A searchable team directory links to scouting dossiers drawn from 1,551 StatsBomb matches.",
+    "category": "Football tracking / Match reports / 3D replay",
+    "intro": "Coaches can turn their players’ running-watch files into a match report: who ran how far, where they played and who faded. You can also freeze a real attack, pick a pass and see what happened.",
+    "problem": "GPS vests are out of reach for many amateur teams, but plenty of players already wear a running watch. Adding up a watch’s positions counts its wobble as running, so the totals need correcting first. A broadcast shows the pass the player made. Analysts also want to see the receivers they could have picked, the pressure on each lane and how a change in defensive shape would affect the decision.",
+    "system": "The match report smooths each player’s track by how noisy their own watch is, finds the pitch from where the team ran and guesses kick-off and half-time. It runs in the browser, and the files are never uploaded. The Decision Studio reconstructs six moments from Metrica Sports tracking in an interactive 2D pitch and a Three.js stadium. The browser scores eligible receivers on a frozen tracking frame, then runs seeded pass simulations in a worker. The Match Centre keeps its own live pitch and timeline visible while you open tactical analysis, player statistics or the analyst. A searchable team directory links to scouting dossiers drawn from 1,551 StatsBomb matches.",
     "accent": "lime",
     "github": "https://github.com/youssef061204/gameplan",
-    "live": "https://gameplan-smoky-one.vercel.app/livemode",
-    "liveLabel": "Public Match Centre",
+    "live": "https://gameplan-smoky-one.vercel.app/watch",
+    "liveLabel": "Make a match report",
     "docs": [
+      {
+        "label": "How the match report was tested",
+        "url": "https://github.com/youssef061204/gameplan/blob/main/docs/watch-report.md"
+      },
+      {
+        "label": "Public Match Centre",
+        "url": "https://gameplan-smoky-one.vercel.app/livemode"
+      },
       {
         "label": "Tracking methods and limitations",
         "url": "https://github.com/youssef061204/gameplan#live-mode-touchline-engine"
@@ -437,7 +445,7 @@ export const projects: Project[] = [
         "url": "https://github.com/youssef061204/gameplan/blob/main/scripts/eval-live.ts"
       }
     ],
-    "scope": "The Decision Studio walkthrough was recorded from the local build. The public Match Centre replays provider tracking in simulated-live mode. Completion estimates and simulation outcomes describe model behavior. The forecast and pass-model figures come from a single held-out Metrica match.",
+    "scope": "The match report was tested with simulated watches made from camera tracking of one match, not with real watches. It reads high-speed running about 16% low, and top speed is a rough guide. The Decision Studio walkthrough was recorded from the local build. The public Match Centre replays provider tracking in simulated-live mode. Completion estimates and simulation outcomes describe model behavior. The forecast and pass-model figures come from a single held-out Metrica match.",
     "stack": [
       "TypeScript",
       "Next.js",
@@ -450,6 +458,11 @@ export const projects: Project[] = [
       "Playwright"
     ],
     "metrics": [
+      {
+        "value": "0.7%",
+        "label": "match report distance error",
+        "detail": "55 m in 8,236 m per player over 26 players, using simulated watches with good signal. Adding up the positions was 480 m off. With poor signal: 152 m against 3,974 m."
+      },
       {
         "value": "6",
         "label": "playable match decisions",
@@ -526,6 +539,13 @@ export const projects: Project[] = [
         }
       ],
       "gallery": [
+        {
+          "file": "watch.jpg",
+          "caption": "A match report from the example files: the player table, one player’s heatmap and the team’s average positions.",
+          "alt": "GamePlan match report with a table of players above two pitch maps",
+          "width": 1280,
+          "height": 1900
+        },
         {
           "file": "decision-board.webp",
           "caption": "The opening decision uses the positions recorded before the pass.",
