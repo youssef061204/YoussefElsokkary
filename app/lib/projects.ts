@@ -30,14 +30,18 @@ export const projects: Project[] = [
   {
     "slug": "atlas",
     "name": "ATLAS",
-    "category": "Traffic digital twin / Computer vision / Measured validation",
-    "intro": "AI traffic intelligence turning continuous video into tracked trajectories, a synchronized 3D SUMO twin, forecasts, and independently measured physical errors.",
-    "problem": "Traffic footage is difficult to inspect as structured evidence. Engineers need persistent tracks, synchronized replay, meaningful baselines, and clear limits before drawing conclusions about traffic control or safety.",
-    "system": "ATLAS processes 49,979 consecutive frames across 13 complete NGSIM and CityFlow videos. A geographically registered Three.js scene pairs actual traffic footage with native free-running SUMO on one clock, with selectable vehicles, camera presets, frame controls and explicit inferred observations. A second complete FHWA camera was acquired and decoded for source integrity, separately from those CV totals. Ground-truth audits trace missing native states, source-located turns, signal-report timing and directional junction error. Frozen independent-site and cross-camera tests expose generalization limits. Native workers process real HLS and MJPEG streams; Next.js publishes genuine precomputed results without pretending to host persistent inference.",
+    "category": "Traffic signal timing / Optimization / Computer vision",
+    "intro": "Upload a traffic count and get a day of signal timings that keep pedestrians’ crossing time. Simulated on 421 Toronto junctions, drivers waited 34% less than with a textbook plan.",
+    "problem": "Cities count traffic at every signal, then have to turn those counts into timings. ATLAS does that in the browser for 1,831 Toronto signals, or for any count you upload. It also turns traffic video into tracked vehicles and a 3D simulation of the junction.",
+    "system": "For signal timing, a TypeScript optimizer uses the Highway Capacity Manual’s delay formulas to search cycle lengths, green times and left-turn arrows, then splits the day into up to five plans. I planned each signal from an older city count and tested it on a newer one in SUMO, a separate traffic simulator. For video, ATLAS processes 49,979 consecutive frames across 13 complete NGSIM and CityFlow videos. A geographically registered Three.js scene pairs actual traffic footage with native free-running SUMO on one clock, with selectable vehicles, camera presets, frame controls and explicit inferred observations. A second complete FHWA camera was acquired and decoded for source integrity, separately from those CV totals. Ground-truth audits trace missing native states, source-located turns, signal-report timing and directional junction error. Frozen independent-site and cross-camera tests expose generalization limits. Native workers process real HLS and MJPEG streams; Next.js publishes genuine precomputed results without pretending to host persistent inference.",
     "accent": "green",
     "github": "https://github.com/youssef061204/ATLAS",
-    "live": "https://atlas-mu-murex.vercel.app",
+    "live": "https://atlas-mu-murex.vercel.app/retime",
     "docs": [
+      {
+        "label": "How signal retiming was tested",
+        "url": "https://github.com/youssef061204/ATLAS/blob/main/docs/retiming.md"
+      },
       {
         "label": "Ground-truth diagnosis in the live demo",
         "url": "https://atlas-mu-murex.vercel.app/ground-truth"
@@ -95,7 +99,7 @@ export const projects: Project[] = [
         "url": "https://atlas-mu-murex.vercel.app/studio?city=seattle&cohort=atlas-5&case=high"
       }
     ],
-    "scope": "The same known Lankershim validation cohort improves from 0.6852 to 0.7259 raw point IDF1; these are 1 Hz / 4 m point metrics, not bounding-box benchmark scores. Peachtree held-out point IDF1 is 0.4901. Native trajectory MAE improves 16.71 to 13.64 m, but only 12.7% of reference states are within 4 m, counts regress, and physical acceptance fails. ATLAS 8 root-cause experiments use already exposed development data: an oracle state after Main Street reduces northbound error from 33.58 to 6.56 m on the same 374 states, but bypasses the unverified junction and is not deployable prediction. Extending the approach alone regresses. CityFlow held-out gains are small. Live trials have no accuracy ground truth. Zero accepted physical twins or observed field savings; public playback is historical video with precomputed real processing.",
+    "scope": "Signal timing was tested in simulation, one junction at a time, and never on the street. Toronto doesn’t publish its current timings, so the comparison is a textbook plan from the same count. ATLAS was worse in 125 of 1,263 simulated hours, and its shorter cycles sometimes locked up small junctions. Video results: The same known Lankershim validation cohort improves from 0.6852 to 0.7259 raw point IDF1; these are 1 Hz / 4 m point metrics, not bounding-box benchmark scores. Peachtree held-out point IDF1 is 0.4901. Native trajectory MAE improves 16.71 to 13.64 m, but only 12.7% of reference states are within 4 m, counts regress, and physical acceptance fails. ATLAS 8 root-cause experiments use already exposed development data: an oracle state after Main Street reduces northbound error from 33.58 to 6.56 m on the same 374 states, but bypasses the unverified junction and is not deployable prediction. Extending the approach alone regresses. CityFlow held-out gains are small. Live trials have no accuracy ground truth. Zero accepted physical twins or observed field savings; public playback is historical video with precomputed real processing.",
     "stack": [
       "Python",
       "PyTorch",
@@ -113,6 +117,11 @@ export const projects: Project[] = [
       "Docker"
     ],
     "metrics": [
+      {
+        "value": "34%",
+        "label": "less waiting in simulation",
+        "detail": "Mean wait fell from 71.0 to 47.1 s per vehicle against a textbook plan, over 1,263 hours at 421 Toronto signals not used for tuning (95% interval 27% to 40%)."
+      },
       {
         "value": "0.898",
         "label": "UA-DETRAC mAP@50",
@@ -204,9 +213,16 @@ export const projects: Project[] = [
       "Synchronized 3D / measured errors"
     ],
     "media": {
-      "hero": "video-twin-v7.jpg",
+      "hero": "retime.jpg",
       "video": "walkthrough-v8.mp4",
       "gallery": [
+        {
+          "file": "retime.jpg",
+          "caption": "New timings for a real Toronto junction, with the wait for each hour of the counted day.",
+          "alt": "ATLAS retiming page showing waits under a textbook plan and under ATLAS, and the timings to use",
+          "width": 1440,
+          "height": 1000
+        },
         {
           "file": "video-twin-v7.jpg",
           "caption": "Actual Lankershim traffic video and its geographically registered 3D native SUMO reconstruction share playback time. The public experience is precomputed real processing.",
@@ -238,20 +254,23 @@ export const projects: Project[] = [
   {
     slug: "adrift",
     name: "ADRIFT",
-    category: "Ocean drift / Bayesian search",
-    intro: "A buoy stops reporting for 24 hours. Explore 4,096 possible paths, plan a search, and see how one noisy observation changes where you go next.",
-    problem: "A single predicted position hides how far a buoy might drift. With twelve hours to search, is it worth giving up a scan to ask which side of a line the buoy is on?",
-    system: "I paired 48 hours of buoy history with archived wind forecasts to predict the next 36 hours. The browser loads a set of predicted paths and runs the search planner in a Web Worker. Each missed scan reduces the weight of paths that passed near the vessel. You can branch on both possible answers to a directional query, then reveal the recorded track to compare routes.",
+    category: "Ocean drift forecasting / Search planning",
+    intro: "Paste a drifting buoy’s last positions and get a search route for your boat. Simulated boats came within 1 km of 67% of real buoys after 12 hours, against 44% when following their recent speed.",
+    problem: "Research buoys break loose or go quiet and someone has to fetch them. By the time a boat arrives the buoy has moved, so the crew has to decide where to start and how wide to search.",
+    system: "The recovery page runs the trained forecaster in the browser, draws 1,500 possible drifts, tries search patterns that move with the water, and saves the best one as a GPX file for a chartplotter. The same model forecasts about 70 real buoys every day and is scored in public once they report. In the simulator, I paired 48 hours of buoy history with archived wind forecasts to predict the next 36 hours. The browser loads a set of predicted paths and runs the search planner in a Web Worker. Each missed scan reduces the weight of paths that passed near the vessel. You can branch on both possible answers to a directional query, then reveal the recorded track to compare routes.",
     accent: "blue",
     github: "https://github.com/youssef061204/ADRIFT",
-    live: "https://youssef061204.github.io/ADRIFT/",
+    live: "https://youssef061204.github.io/ADRIFT/recover.html",
     docs: [
+      { label: "How recovery was tested", url: "https://github.com/youssef061204/ADRIFT/blob/main/docs/RECOVERY.md" },
+      { label: "Live forecasts and scores", url: "https://youssef061204.github.io/ADRIFT/live.html" },
       { label: "Research report", url: "https://github.com/youssef061204/ADRIFT/blob/main/artifacts/v2/REPORT.md" },
       { label: "Independent review", url: "https://github.com/youssef061204/ADRIFT/blob/main/docs/REVIEW.md" },
     ],
-    scope: "The buoy tracks are historical. Detection and the 85%-reliable directional sensor are simulated. The original sample used two selection passes where the protocol specified one. An exploratory rerun using the written rule also favored adaptive over fixed querying. The partial April follow-up was inconclusive.",
+    scope: "Recovery was tested with simulated boats on recorded buoy tracks more than 100 km from land. A real crew can miss a buoy at 1 km. The buoy tracks are historical. Detection and the 85%-reliable directional sensor are simulated. The original sample used two selection passes where the protocol specified one. An exploratory rerun using the written rule also favored adaptive over fixed querying. The partial April follow-up was inconclusive.",
     stack: ["Python", "PyTorch", "NumPy", "Polars", "FastAPI", "SQLite", "TypeScript", "React", "Three.js", "Web Workers", "Docker"],
     metrics: [
+      { value: "67%", label: "of buoys reached within 1 km", detail: "Simulated search of 867 real buoys from early 2026, starting 12 hours after the last position. Following recent speed reached 44%, circling the last position 34%." },
       { value: "56.8M", label: "validated buoy positions", detail: "Hourly observations from the Global Drifter Program, 2017 through partial April 2026." },
       { value: "4,096", label: "paths per demo", detail: "Each of 12 historical scenarios includes a 36-hour forecast. The browser updates path probabilities as observations arrive." },
       { value: "512", label: "paired searches", detail: "One window per buoy from January through March 2026. Eleven policies shared a 96 km travel cap and twelve sensing opportunities." },
@@ -264,10 +283,11 @@ export const projects: Project[] = [
     ],
     flow: ["Buoy history and archived wind", "Trajectory forecasts", "Bayesian search", "Recorded track replay"],
     media: {
-      hero: "forecast.png",
+      hero: "recover.jpg",
       video: "demo.mp4",
       videoCaption: "A 50-second walkthrough of ADRIFT 2.0, from choosing a buoy to comparing two answers and revealing the recorded track.",
       gallery: [
+        { file: "recover.jpg", caption: "A search route for a real buoy, planned from its last 48 hours.", alt: "ADRIFT recovery page with a square spiral search route around the expected drift", width: 1440, height: 1000 },
         { file: "observatory.png", caption: "Choose a historical buoy, search policy and travel budget.", alt: "ADRIFT globe with a selected buoy and mission settings", width: 1440, height: 900 },
         { file: "forecast.png", caption: "Explore the forecast one hour at a time.", alt: "A fan of possible buoy paths above the recorded track in the 3D viewer", width: 1440, height: 900 },
         { file: "answers.png", caption: "Compare the two possible answers to the same directional query.", alt: "Two synchronized views showing different path weights after opposite sensor answers", width: 1440, height: 900 },

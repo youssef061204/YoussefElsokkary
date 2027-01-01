@@ -69,7 +69,7 @@ export default function Home() {
             <div className="section-intro" data-reveal>
               <span className="eyebrow">01 / Projects</span>
               <h2 id="work-title">Selected <em>work.</em></h2>
-              <p>Traffic digital twins, live football analysis, assistive navigation, data pipelines and reconciliation. Hover a project to watch it run; open one for the method, the numbers and the limits.</p>
+              <p>Traffic signal timing, ocean search planning, live football analysis, assistive navigation, data pipelines and reconciliation. Hover a project to watch it run; open one for the method, the numbers and the limits.</p>
             </div>
             <div className="project-list">
               {projects.map((project, index) => {
